@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@theme inline {
+  --color-background: #141b1c; --color-foreground: #f0eee5; --color-card: #1d2728; --color-card-foreground: #f0eee5; --color-primary: #a9d4cb; --color-primary-foreground: #141b1c; --color-secondary: #2a3838; --color-secondary-foreground: #f0eee5; --color-muted: #263132; --color-muted-foreground: #a5b2ae; --color-accent: #b8a67f; --color-accent-foreground: #141b1c; --color-border: #394645; --color-input: #394645; --color-ring: #a9d4cb; --color-destructive: #d6a297;
+  --font-sans: var(--font-dm); --font-serif: var(--font-cormorant); --radius: .75rem;
+}
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--color-background); color: var(--color-foreground); }
+button, a, input, select { outline-offset: 4px; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+::selection { background: var(--color-primary); color: var(--color-primary-foreground); }
+.orbit { box-shadow: inset 0 0 0 1px #a9d4cb30, 0 0 0 34px #a9d4cb08, 0 0 0 68px #a9d4cb05; }
+.orbit-listening { animation: breathe 2.5s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scale(1.045); box-shadow: inset 0 0 0 1px #a9d4cb80, 0 0 0 34px #a9d4cb12, 0 0 0 68px #a9d4cb08; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
