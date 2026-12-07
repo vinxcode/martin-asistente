@@ -15,8 +15,10 @@ export function AuthForm() {
     try {
       const email = String(data.get('email') || '').trim()
       const password = String(data.get('password') || '')
-      const result = signup ? await authClient.signUp.email({ email, password, name: String(data.get('name') || '').trim() }) : await authClient.signIn.email({ email, password })
-      if (result.error) { setError('No pudimos acceder. Revisa tus datos e inténtalo de nuevo.'); return }
+      const name = String(data.get('name') || '').trim()
+      if (signup && !name) { setError('Introduce tu nombre para crear la cuenta.'); return }
+      const result = signup ? await authClient.signUp.email({ email, password, name }) : await authClient.signIn.email({ email, password })
+      if (result.error) { setError(signup ? 'No pudimos crear tu cuenta. Revisa tus datos o intenta iniciar sesión si ya tienes una cuenta.' : 'No pudimos iniciar sesión. Revisa tus datos e inténtalo de nuevo.'); return }
       router.push('/'); router.refresh()
     } catch { setError('No pudimos conectar. Comprueba tu conexión e inténtalo de nuevo.') } finally { setPending(false) }
   }
