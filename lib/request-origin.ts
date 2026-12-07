@@ -1,0 +1,11 @@
+import 'server-only'
+
+export function hasTrustedRequestOrigin(request: Request) {
+  const origin = request.headers.get('origin')
+  if (!origin) return request.headers.get('sec-fetch-site') !== 'cross-site'
+  try {
+    return origin === new URL(request.url).origin
+  } catch {
+    return false
+  }
+}
